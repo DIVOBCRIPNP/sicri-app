@@ -1,95 +1,68 @@
-import { useRef, useMemo, Suspense } from 'react'
-import ErrorBoundary from './ErrorBoundary'
+import { useMemo } from 'react';
 
-// CSS-only particle fallback (always works)
+// CSS keyframe animations for each particle injected once
+const STYLE = `
+@keyframes float-a { 0%,100%{transform:translate(0,0) scale(1);opacity:.15} 33%{transform:translate(22px,-35px) scale(1.15);opacity:.35} 66%{transform:translate(-14px,18px) scale(.9);opacity:.2} }
+@keyframes float-b { 0%,100%{transform:translate(0,0) scale(1);opacity:.2} 40%{transform:translate(-28px,-20px) scale(1.2);opacity:.4} 70%{transform:translate(18px,30px) scale(.85);opacity:.1} }
+@keyframes float-c { 0%,100%{transform:translate(0,0);opacity:.1} 50%{transform:translate(15px,-28px);opacity:.3} }
+@keyframes float-d { 0%,100%{transform:translate(0,0) scale(1);opacity:.25} 25%{transform:translate(-18px,-22px) scale(1.1);opacity:.4} 75%{transform:translate(20px,16px) scale(.9);opacity:.15} }
+`;
+
+const ANIMS = ['float-a','float-b','float-c','float-d'];
+
 function CSSParticles() {
   const particles = useMemo(() =>
-    Array.from({ length: 60 }, (_, i) => ({
+    Array.from({ length: 55 }, (_, i) => ({
       id: i,
-      size: Math.random() * 3 + 1,
+      size: Math.random() * 4 + 1.5,
       x: Math.random() * 100,
       y: Math.random() * 100,
-      delay: Math.random() * 8,
-      duration: Math.random() * 10 + 8,
-      opacity: Math.random() * 0.4 + 0.1,
+      delay: -(Math.random() * 12),
+      duration: Math.random() * 8 + 8,
+      anim: ANIMS[i % 4],
     })), []
   )
 
   return (
-    <div className="absolute inset-0 overflow-hidden">
-      {particles.map(p => (
-        <div
-          key={p.id}
-          className="absolute rounded-full bg-gold animate-pulse"
-          style={{
-            width: `${p.size}px`,
-            height: `${p.size}px`,
-            left: `${p.x}%`,
-            top: `${p.y}%`,
-            opacity: p.opacity,
-            animationDelay: `${p.delay}s`,
-            animationDuration: `${p.duration}s`,
-          }}
-        />
-      ))}
-    </div>
-  )
-}
-
-// WebGL Canvas (may fail — wrapped in ErrorBoundary)
-function ThreeCanvas() {
-  // Dynamically import to avoid breaking builds
-  const { Canvas, useFrame } = require('@react-three/fiber')
-  const { Points, PointMaterial } = require('@react-three/drei')
-  const THREE = require('three')
-
-  function Cloud() {
-    const ref = useRef()
-    const sphere = useMemo(() => {
-      const temp = new Float32Array(2000)
-      for (let i = 0; i < 2000; i += 3) {
-        const radius = 2.5
-        const theta = Math.random() * 2 * Math.PI
-        const phi = Math.acos(2 * Math.random() - 1)
-        const r = Math.cbrt(Math.random()) * radius
-        temp[i] = r * Math.sin(phi) * Math.cos(theta)
-        temp[i + 1] = r * Math.sin(phi) * Math.sin(theta)
-        temp[i + 2] = r * Math.cos(phi)
-      }
-      return temp
-    }, [])
-
-    useFrame((state, delta) => {
-      ref.current.rotation.x -= delta / 12
-      ref.current.rotation.y -= delta / 18
-    })
-
-    return (
-      <group rotation={[0, 0, Math.PI / 4]}>
-        <Points ref={ref} positions={sphere} stride={3} frustumCulled={false}>
-          <PointMaterial transparent color="#C9A961" size={0.015} sizeAttenuation depthWrite={false} />
-        </Points>
-      </group>
-    )
-  }
-
-  return (
-    <Canvas camera={{ position: [0, 0, 3] }}>
-      <Cloud />
-    </Canvas>
+    <>
+      <style>{STYLE}</style>
+      <div className="absolute inset-0 overflow-hidden">
+        {particles.map(p => (
+          <div
+            key={p.id}
+            className="absolute rounded-full"
+            style={{
+              width: `${p.size}px`,
+              height: `${p.size}px`,
+              left: `${p.x}%`,
+              top: `${p.y}%`,
+              background: p.id % 5 === 0 ? '#C1121F' : '#C9A961',
+              boxShadow: `0 0 ${p.size * 2}px ${p.id % 5 === 0 ? '#C1121F88' : '#C9A96188'}`,
+              animation: `${p.anim} ${p.duration}s ${p.delay}s ease-in-out infinite`,
+            }}
+          />
+        ))}
+      </div>
+    </>
   )
 }
 
 export default function Background3D() {
   return (
-    <div className="absolute inset-0 z-0 overflow-hidden" style={{ background: 'linear-gradient(135deg, #0B1A12 0%, #1B3A2A 50%, #0B0F14 100%)' }}>
-      {/* CSS particles — always visible */}
+    <div
+      className="absolute inset-0 z-0 overflow-hidden"
+      style={{ background: 'linear-gradient(135deg, #0B1A12 0%, #1B3A2A 45%, #0B0F14 100%)' }}
+    >
+      {/* Animated particles */}
       <CSSParticles />
 
-      {/* Radial glow effects */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full opacity-20 blur-[120px]" style={{ background: '#1B3A2A' }} />
-      <div className="absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full opacity-20 blur-[100px]" style={{ background: '#C9A961' }} />
-      <div className="absolute top-3/4 left-1/2 w-72 h-72 rounded-full opacity-10 blur-[100px]" style={{ background: '#C1121F' }} />
+      {/* Radial glow blobs */}
+      <div className="absolute top-1/4 left-1/3 w-80 h-80 rounded-full opacity-30 blur-[100px]"
+        style={{ background: '#1B3A2A', animation: 'float-a 14s -2s ease-in-out infinite' }} />
+      <div className="absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full opacity-20 blur-[90px]"
+        style={{ background: '#C9A961', animation: 'float-b 18s -5s ease-in-out infinite' }} />
+      <div className="absolute top-3/4 left-1/2 w-56 h-56 rounded-full opacity-15 blur-[80px]"
+        style={{ background: '#C1121F', animation: 'float-d 16s -8s ease-in-out infinite' }} />
     </div>
-  )
+  );
 }

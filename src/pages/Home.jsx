@@ -7,7 +7,6 @@ import crimeData from '../data/crimeData.json'
 import densityData from '../data/densityData.json'
 import comisariasData from '../data/comisarias.json'
 import peruDepartamentos from '../data/peru_departamentos.json'
-import Globe3D from '../components/Globe3D'
 import 'leaflet/dist/leaflet.css'
 
 // Custom icon for comisarías
@@ -107,7 +106,7 @@ export default function Home({ setPage, PAGES }) {
   const [newsIdx, setNewsIdx] = useState(0)
   const [showComisarias, setShowComisarias] = useState(false)
   const [showDepartamentos, setShowDepartamentos] = useState(true)
-  const [show3D, setShow3D] = useState(true)
+  const [darkMap, setDarkMap] = useState(false)
 
   // GeoJSON style per department — color based on crime intensity
   const deptCrimeMap = useMemo(() => {
@@ -233,7 +232,7 @@ export default function Home({ setPage, PAGES }) {
           { label: 'ASALTO Y ROBO DE VEHÍCULO', value: totAsa, pct: null, icon: Map, accent: '#2E6B3A' },
         ].map((k, i) => (
           <motion.div key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .05 * i }}
-            className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-4 hover:shadow-[0_0_15px_rgba(255,255,255,0.05)] hover:border-white/20 hover:-translate-y-1 transition-all duration-300 interactive"
+            className="bg-bg-card border border-border rounded-xl p-4 hover:shadow-lg hover:-translate-y-1 hover:border-border-light transition-all duration-300 interactive"
             style={{ borderLeftColor: k.accent, borderLeftWidth: 3 }}>
             <div className="flex items-center justify-between mb-2">
               <span className="text-[10px] tracking-wider text-text-muted font-medium">{k.label}</span>
@@ -325,11 +324,11 @@ export default function Home({ setPage, PAGES }) {
               <div className="text-[9px] text-text-muted mt-0.5">Distribución geográfica de delitos de alto impacto por región policial</div>
             </div>
             <div className="flex items-center gap-2">
-              <button onClick={() => setShow3D(!show3D)}
+              <button onClick={() => setDarkMap(!darkMap)}
                 className={`text-[9px] px-3 py-1 rounded-full font-bold tracking-wider transition-all interactive ${
-                  show3D ? 'bg-gold text-green-header shadow-[0_0_10px_rgba(201,169,97,0.5)]' : 'bg-bg-secondary border border-border text-text-secondary hover:text-text-primary'
+                  darkMap ? 'bg-red-inst text-white shadow-[0_0_12px_rgba(193,18,31,0.6)]' : 'bg-bg-secondary border border-border text-text-secondary hover:text-text-primary'
                 }`}>
-                {show3D ? 'GLOBO 3D' : 'MAPA 2D'}
+                {darkMap ? '🔴 MODO CALOR' : 'MODO CALOR'}
               </button>
               <button onClick={() => setShowDepartamentos(!showDepartamentos)}
                 className={`text-[9px] px-2 py-1 rounded font-medium tracking-wider transition-all ${
@@ -345,51 +344,58 @@ export default function Home({ setPage, PAGES }) {
               </button>
             </div>
           </div>
-          <div className="h-[420px] relative">
-            {!show3D && (
-              <MapContainer center={[-9.19, -75.01]} zoom={5} style={{ height: '100%', width: '100%' }}
-                zoomControl={true} attributionControl={false}>
-                <TileLayer url="https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png" />
-                {/* Department polygons */}
-                {showDepartamentos && (
-                  <GeoJSON data={peruDepartamentos} style={deptStyle} onEachFeature={onEachDept} />
-                )}
-                {/* Region crime circles */}
-                {d.regiones.map((r, i) => {
-                  const coords = getCoords(r.region)
-                  if (!coords) return null
-                  const total = r.hom_act + r.ext_act + r.sec_act + r.rob_act + r.hur_act + r.asa_act
-                  const radius = 5 + (total / maxVal) * 30
-                  const colors = getIntensityColor(total, maxVal)
-                  const regKey = r.region.replace('REGPOL - ', '')
-                  return (
-                    <CircleMarker key={i} center={coords} radius={radius}
-                      pathOptions={{ color: '#fff', fillColor: colors.fill, fillOpacity: .65, weight: 1.5 }}>
-                      <Tooltip direction="top">
-                        <strong>{regKey}</strong><br />
-                        Total DAI: {total.toLocaleString()}<br />
-                        <span style={{fontSize:'10px',color:'#666'}}>Hom: {r.hom_act} · Ext: {r.ext_act} · Sec: {r.sec_act}</span><br />
-                        <span style={{fontSize:'10px',color:'#666'}}>Rob: {r.rob_act} · Hur: {r.hur_act} · Asa: {r.asa_act}</span>
-                      </Tooltip>
-                    </CircleMarker>
-                  )
-                })}
-                {/* Comisarías markers */}
-                {showComisarias && comisariasData.map((c, i) => (
-                  <Marker key={`com-${i}`} position={[c.lat, c.lng]} icon={comisariaIcon}>
+          <div className="h-[420px] relative" style={darkMap ? { filter: 'saturate(1.2)' } : {}}>
+            <MapContainer center={[-9.19, -75.01]} zoom={5} style={{ height: '100%', width: '100%' }}
+              zoomControl={true} attributionControl={false}>
+              <TileLayer url={
+                darkMap
+                  ? 'https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png'
+                  : 'https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png'
+              } />
+              {showDepartamentos && (
+                <GeoJSON data={peruDepartamentos} style={(f) => ({
+                  ...deptStyle(f),
+                  fillOpacity: darkMap ? 0.12 : 0.08,
+                  color: darkMap ? '#2E6B3A' : (deptStyle(f).color),
+                  opacity: darkMap ? 0.5 : 0.4,
+                })} onEachFeature={onEachDept} />
+              )}
+              {d.regiones.map((r, i) => {
+                const coords = getCoords(r.region)
+                if (!coords) return null
+                const total = r.hom_act + r.ext_act + r.sec_act + r.rob_act + r.hur_act + r.asa_act
+                const radius = 5 + (total / maxVal) * 30
+                const colors = getIntensityColor(total, maxVal)
+                const regKey = r.region.replace('REGPOL - ', '')
+                // In heat mode: more vivid neon colors
+                const neonFill = total / maxVal > 0.7 ? '#FF0000'
+                  : total / maxVal > 0.4 ? '#FF4500'
+                  : total / maxVal > 0.2 ? '#FFA500'
+                  : '#FFD700'
+                return (
+                  <CircleMarker key={i} center={coords} radius={radius}
+                    pathOptions={darkMap
+                      ? { color: neonFill, fillColor: neonFill, fillOpacity: .7, weight: 2 }
+                      : { color: '#fff', fillColor: colors.fill, fillOpacity: .65, weight: 1.5 }
+                    }>
                     <Tooltip direction="top">
-                      <strong>{c.nombre}</strong><br />
-                      <span style={{fontSize:'10px'}}>{c.region} · {c.divpol}</span>
+                      <strong>{regKey}</strong><br />
+                      Total DAI: {total.toLocaleString()}<br />
+                      <span style={{fontSize:'10px',color:'#666'}}>Hom: {r.hom_act} · Ext: {r.ext_act} · Sec: {r.sec_act}</span><br />
+                      <span style={{fontSize:'10px',color:'#666'}}>Rob: {r.rob_act} · Hur: {r.hur_act} · Asa: {r.asa_act}</span>
                     </Tooltip>
-                  </Marker>
-                ))}
-              </MapContainer>
-            )}
-            {show3D && (
-              <div className="absolute inset-0 z-[500] bg-[#0B0F14]">
-                <Globe3D data={d.regiones} />
-              </div>
-            )}
+                  </CircleMarker>
+                )
+              })}
+              {showComisarias && comisariasData.map((c, i) => (
+                <Marker key={`com-${i}`} position={[c.lat, c.lng]} icon={comisariaIcon}>
+                  <Tooltip direction="top">
+                    <strong>{c.nombre}</strong><br />
+                    <span style={{fontSize:'10px'}}>{c.region} · {c.divpol}</span>
+                  </Tooltip>
+                </Marker>
+              ))}
+            </MapContainer>
             <MapLegend maxVal={maxVal} />
             {/* Map controls legend */}
             <div className="absolute top-3 right-3 z-[1000] bg-white/95 border border-border rounded-lg p-2 shadow-md space-y-1">

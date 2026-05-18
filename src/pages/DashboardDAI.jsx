@@ -141,10 +141,13 @@ export default function DashboardDAI({ onBack }) {
 
 function KpiCard({ label, value, pct, color = 'text-primary' }) {
   return (
-    <motion.div layoutId={`kpi-${label}`}
-      className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-4 hover:shadow-[0_0_15px_rgba(255,255,255,0.05)] hover:border-white/20 transition-all">
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+      className="bg-bg-card border border-border rounded-xl p-4 hover:border-border-light hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200">
       <div className="text-[10px] tracking-wider text-text-muted mb-1">{label}</div>
-      <div className={`text-2xl font-bold text-${color}`}>{value.toLocaleString()}</div>
+      <div className={`text-2xl font-bold text-text-primary`}>{value.toLocaleString()}</div>
       {pct !== undefined && pct !== null && (
         <div className={`text-[11px] mt-1 flex items-center gap-1 ${Number(pct) < 0 ? 'text-green-op' : 'text-red-bright'}`}>
           <TrendingDown size={11} className={Number(pct) < 0 ? '' : 'rotate-180'} />
