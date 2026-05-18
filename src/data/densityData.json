@@ -1,0 +1,147 @@
+{
+  "REGPOL - AMAZONAS": {
+    "poblacion": 430251,
+    "area_km2": 39304.0,
+    "densidad": 10.95
+  },
+  "REGPOL - ANCASH": {
+    "poblacion": 1205639,
+    "area_km2": 35940.8,
+    "densidad": 33.55
+  },
+  "REGPOL - APURIMAC": {
+    "poblacion": 424906,
+    "area_km2": 21114.2,
+    "densidad": 20.12
+  },
+  "REGPOL - AREQUIPA": {
+    "poblacion": 1631136,
+    "area_km2": 63256.8,
+    "densidad": 25.79
+  },
+  "REGPOL - AYACUCHO": {
+    "poblacion": 669020,
+    "area_km2": 43509.6,
+    "densidad": 15.38
+  },
+  "REGPOL - CAJAMARCA": {
+    "poblacion": 1443839,
+    "area_km2": 33000.9,
+    "densidad": 43.75
+  },
+  "REGPOL - CALLAO": {
+    "poblacion": 1228411,
+    "area_km2": 141.5,
+    "densidad": 8680.38
+  },
+  "REGPOL - CUSCO": {
+    "poblacion": 1406165,
+    "area_km2": 72074.5,
+    "densidad": 19.51
+  },
+  "REGPOL - HUANCAVELICA": {
+    "poblacion": 327440,
+    "area_km2": 22057.3,
+    "densidad": 14.84
+  },
+  "REGPOL - HUANUCO": {
+    "poblacion": 741887,
+    "area_km2": 37519.2,
+    "densidad": 19.77
+  },
+  "REGPOL - ICA": {
+    "poblacion": 1083566,
+    "area_km2": 21088.8,
+    "densidad": 51.38
+  },
+  "REGPOL - JUNIN": {
+    "poblacion": 1383107,
+    "area_km2": 44122.5,
+    "densidad": 31.35
+  },
+  "REGPOL - LA LIBERTAD": {
+    "poblacion": 2155943,
+    "area_km2": 25297.6,
+    "densidad": 85.22
+  },
+  "REGPOL - LAMBAYEQUE": {
+    "poblacion": 1372301,
+    "area_km2": 14772.3,
+    "densidad": 92.9
+  },
+  "REGPOL - LIMA": {
+    "poblacion": 9000000,
+    "area_km2": 2672.0,
+    "densidad": 3368.26
+  },
+  "REGPOL - LIMA NORTE": {
+    "poblacion": 2800000,
+    "area_km2": 3500.0,
+    "densidad": 800.0
+  },
+  "REGPOL - LIMA SUR": {
+    "poblacion": 2100000,
+    "area_km2": 6500.0,
+    "densidad": 323.08
+  },
+  "REGPOL - LORETO": {
+    "poblacion": 1063495,
+    "area_km2": 375021.7,
+    "densidad": 2.84
+  },
+  "REGPOL - MADRE DE DIOS": {
+    "poblacion": 203069,
+    "area_km2": 85065.4,
+    "densidad": 2.39
+  },
+  "REGPOL - MOQUEGUA": {
+    "poblacion": 202946,
+    "area_km2": 15806.9,
+    "densidad": 12.84
+  },
+  "REGPOL - PASCO": {
+    "poblacion": 263354,
+    "area_km2": 23880.1,
+    "densidad": 11.03
+  },
+  "REGPOL - PIURA": {
+    "poblacion": 2172710,
+    "area_km2": 35652.3,
+    "densidad": 60.94
+  },
+  "REGPOL - PUNO": {
+    "poblacion": 1199636,
+    "area_km2": 67895.3,
+    "densidad": 17.67
+  },
+  "REGPOL - SAN MARTIN": {
+    "poblacion": 955789,
+    "area_km2": 51014.0,
+    "densidad": 18.74
+  },
+  "REGPOL - TACNA": {
+    "poblacion": 402089,
+    "area_km2": 16098.5,
+    "densidad": 24.98
+  },
+  "REGPOL - TUMBES": {
+    "poblacion": 270134,
+    "area_km2": 4708.6,
+    "densidad": 57.37
+  },
+  "REGPOL - UCAYALI": {
+    "poblacion": 646522,
+    "area_km2": 104569.0,
+    "densidad": 6.18
+  },
+  "FP VRAEM": {
+    "poblacion": 500000,
+    "area_km2": 20000.0,
+    "densidad": 25.0
+  },
+  "FP PUERTO INCA": {
+    "poblacion": 35000,
+    "area_km2": 9914.0,
+    "densidad": 3.53
+  }
+}

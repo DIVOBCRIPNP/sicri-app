@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #F5F0E8;
+  --color-bg-secondary: #EDE8DD;
+  --color-bg-card: #FFFFFF;
+  --color-bg-card-hover: #FAF8F4;
+  --color-border: #D4CFC4;
+  --color-border-light: #C8C2B5;
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #5C6470;
+  --color-text-muted: #8B8B8B;
+  --color-red-inst: #C1121F;
+  --color-red-bright: #E63946;
+  --color-yellow-alert: #F4B400;
+  --color-green-op: #2E6B3A;
+  --color-green-header: #1B3A2A;
+  --color-blue-tech: #2563EB;
+  --color-gold: #C9A961;
+}
+
+/* ===== MODO NOCHE ===== */
+html.dark {
+  --color-bg-primary:    #070B0F;
+  --color-bg-secondary:  #0B0F14;
+  --color-bg-card:       #0F1923;
+  --color-bg-card-hover: #141E2A;
+  --color-border:        #1E2D3D;
+  --color-border-light:  #253647;
+  --color-text-primary:  #E8EDF2;
+  --color-text-secondary:#8BA3BF;
+  --color-text-muted:    #5A7A9A;
+}
+
+html.dark body {
+  background: #070B0F;
+  color: #E8EDF2;
+}
+
+
+.leaflet-container { background: #EDE8DD !important; }
+.leaflet-control-zoom a { background: #fff !important; color: #1A1A1A !important; border-color: #D4CFC4 !important; }
+html.dark .leaflet-container { background: #0B0F14 !important; }
+html.dark .leaflet-control-zoom a { background: #0F1923 !important; color: #E8EDF2 !important; border-color: #1E2D3D !important; }
+html.dark .leaflet-tile { filter: brightness(0.65) saturate(0.5) hue-rotate(200deg); }
+
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #F5F0E8; }
+::-webkit-scrollbar-thumb { background: #C8C2B5; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #A9A49A; }
+
+@keyframes pulse-live {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .4; }
+}
+.animate-pulse-live { animation: pulse-live 2s ease-in-out infinite; }
+
+.glow-red { box-shadow: 0 0 15px rgba(193,18,31,.08); }
+.glow-gold { box-shadow: 0 0 15px rgba(201,169,97,.1); }
+
+body {
+  margin: 0;
+  background: #F5F0E8;
+  color: #1A1A1A;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { min-height: 100vh; }
+
+@keyframes blob-bounce {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-blob {
+  animation: blob-bounce 10s infinite alternate;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* Custom Cursor Styles */
+body {
+  cursor: none; /* Hide default cursor */
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  background-color: var(--color-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: transform 0.15s ease-out, width 0.2s, height 0.2s;
+  transform: translate(-50%, -50%);
+}
+
+.custom-cursor.active {
+  transform: translate(-50%, -50%) scale(2.5);
+  background-color: white;
+  mix-blend-mode: normal;
+}
